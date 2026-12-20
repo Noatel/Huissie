@@ -1,0 +1,12 @@
+services:
+  huissie:
+    build: .
+    container_name: huissie
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Europe/Amsterdam
+      RUN_AT: "18:00"
+      STATE_FILE: /app/data/gemeld.json
+    volumes:
+      - ./data:/app/data
